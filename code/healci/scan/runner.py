@@ -61,6 +61,13 @@ def _origins(target: dict) -> tuple[str | None, str | None, int | None]:
     return f"https://{host}", f"http://{host}", None
 
 
+def obs_content_hash(target_id: str, kind: str, url: str, data: dict) -> str:
+    """Observation identity = what was observed, not which run observed it; an unchanged site re-uses its rows.
+    Timing is excluded because it differs on every fetch."""
+    stable = {k: v for k, v in data.items() if k != "elapsed_ms"}
+    return short_hash(target_id, kind, url, canonical_json(stable))
+
+
 def scan_target(run_id: str, target: dict, profile: str, fetcher: Fetcher, guard: ScopeGuard | None, cfg, kb=None) -> ScanResult:
     """guard=None is for simulations only (lab profiles and twins): nothing leaves the process."""
     res = ScanResult(target)
@@ -75,7 +82,7 @@ def scan_target(run_id: str, target: dict, profile: str, fetcher: Fetcher, guard
     obs: dict[str, dict] = {}
 
     def add(kind: str, url: str, data: dict, key: str = "", method: str = "GET", redacted: str | None = None) -> dict:
-        o = {"schema_version": SCHEMA_VERSION, "obs_id": "o-" + short_hash(run_id, target["id"], kind, url, key), "run_id": run_id,
+        o = {"schema_version": SCHEMA_VERSION, "obs_id": "o-" + obs_content_hash(target["id"], kind, url, data), "run_id": run_id,
              "target_id": target["id"], "kind": kind, "collected_at": utcnow(), "request": {"method": method, "url": url},
              "data": data, "redaction": {"applied": redacted is not None, "notes": redacted}, "data_origin": origin}
         validate("observation", o)
@@ -161,7 +168,7 @@ def scan_target(run_id: str, target: dict, profile: str, fetcher: Fetcher, guard
             continue
         seen.add(dedupe)
         feats = {"rule_id": h.rule_id, "category": meta["category"], "profile": profile, **res.site, **h.features}
-        f = {"schema_version": SCHEMA_VERSION, "finding_id": "f-" + short_hash(run_id, dedupe), "run_id": run_id, "target_id": target["id"],
+        f = {"schema_version": SCHEMA_VERSION, "finding_id": "f-" + short_hash(dedupe), "run_id": run_id, "target_id": target["id"],
              "rule_id": h.rule_id, "title": meta["title"], "category": meta["category"], "cwe": meta["cwe"], "cve": h.cve,
              "component": h.component, "evidence": {"obs_ids": h.obs, "excerpt": h.excerpt[:300]}, "confidence": h.confidence,
              "kb_refs": h.kb_refs, "dedupe_key": dedupe, "features": feats, "status": "open", "created_at": utcnow(),

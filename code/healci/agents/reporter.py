@@ -34,7 +34,7 @@ def build_report(store, run_id: str, target_id: str, lang: str = "en") -> dict:
     t = T[lang]
     run = store.get("scan_run", run_id)
     target = store.get("target", target_id)
-    fs = [f for f in store.all("finding", "WHERE run_id=? AND target_id=?", (run_id, target_id)) if f["status"] != "rejected"]
+    fs = [f for f in store.findings_of_run(run_id, target_id) if f["status"] != "rejected"]
     items = []
     for f in fs:
         a = store.get("assessment", f["finding_id"])
@@ -53,7 +53,7 @@ def build_report(store, run_id: str, target_id: str, lang: str = "en") -> dict:
         items.append({"finding": f, "assessment": a, "proposal": best, "verdict": vd, "status": status})
     items.sort(key=lambda i: (ORDER.index(i["assessment"]["severity"]) if i["assessment"] else 9, i["finding"]["rule_id"]))
     counts = {s: sum(1 for i in items if i["assessment"] and i["assessment"]["severity"] == s) for s in ORDER}
-    unconfirmed = [f for f in store.all("finding", "WHERE run_id=? AND target_id=?", (run_id, target_id))
+    unconfirmed = [f for f in store.findings_of_run(run_id, target_id)
                    if f["status"] == "rejected" and f["rule_id"] == "COMP-VULN"]
     return {"run": run, "target": target, "lang": lang, "items": items, "counts": counts, "unconfirmed": unconfirmed}
 

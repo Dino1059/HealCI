@@ -20,6 +20,21 @@ def _store(cfg):
     return Store(cfg.data_dir / "healci.sqlite")
 
 
+def _scratch_store(cfg):
+    from .store import Store
+
+    return Store(cfg.data_dir / "scratch" / "healci.sqlite")
+
+
+def cmd_migrate_store(args, cfg) -> int:
+    from .migrate import migrate
+
+    src = Path(args.src) if args.src else cfg.data_dir / "healci.sqlite"
+    stats = migrate(src, Path(args.dst), [r for r in (args.runs or "").split(",") if r] or None)
+    print(json.dumps(stats, indent=1))
+    return 0
+
+
 def cmd_kb_build(args, cfg) -> int:
     from .kb.build import build_kb
 
@@ -46,7 +61,8 @@ def cmd_lab_run(args, cfg) -> int:
     from . import tracking
     from .agents.orchestrator import Budget
 
-    store = _store(cfg)
+    # --scratch: evaluation / demo runs go to a throwaway store, so they never reach build-datasets
+    store = _scratch_store(cfg) if args.scratch else _store(cfg)
     b = Budget(max_rounds=args.rounds, n_candidates=args.cands, tau=args.tau, use_critic=not args.no_critic, shadow_verify=args.shadow)
     run_cfg = {"job": "lab-run", "n": args.n, "seed": args.seed, "actor": args.actor, "p_flaw": args.p_flaw,
                "rounds": args.rounds, "cands": args.cands, "tau": args.tau, "use_critic": not args.no_critic,
@@ -259,8 +275,15 @@ def register(sub) -> None:
     r.add_argument("--no-models", action="store_true", help="ignore trained models (heuristic validator, uninformative critic)")
     r.add_argument("--shadow", action="store_true", help="verify every candidate (labels for critic training)")
     r.add_argument("--tag", default="lab")
+    r.add_argument("--scratch", action="store_true", help="write to data/scratch/healci.sqlite instead of the main store (evaluation and demo runs)")
     _add_wandb_args(r)
     r.set_defaults(fn=cmd_lab_run)
+
+    m = sub.add_parser("migrate-store", help="copy a store into the content-keyed layout (records stored once, runs linked to them)")
+    m.add_argument("--src", help="old store (default: <data_dir>/healci.sqlite); opened read-only")
+    m.add_argument("--dst", required=True, help="new store file to create")
+    m.add_argument("--runs", help="comma-separated run ids to keep (default: all)")
+    m.set_defaults(fn=cmd_migrate_store)
 
     d = sub.add_parser("build-datasets", help="build versioned, split, schema-validated datasets with a datacard")
     d.add_argument("--version", default="v1")

@@ -71,7 +71,7 @@ def create_app(cfg) -> Flask:
             w.append("f.origin = ?")
             p.append(origin)
         if args.get("run"):
-            w.append("f.run_id = ?")
+            w.append("f.finding_id IN (SELECT finding_id FROM run_findings WHERE run_id = ?)")
             p.append(args["run"])
         return " AND ".join(w), p
 
@@ -141,7 +141,7 @@ def create_app(cfg) -> Flask:
         for pr in props:
             pr["verdict"] = store.get("verdict", pr["proposal_id"])
         label = store.rows("SELECT label FROM labels WHERE finding_id=?", (fid,))
-        traj = store.rows("SELECT json FROM trajectories WHERE finding_id=? LIMIT 1", (fid,))
+        traj = store.rows("SELECT json FROM trajectories WHERE finding_id=? ORDER BY rowid DESC LIMIT 1", (fid,))
         return jsonify({"finding": f, "assessment": store.get("assessment", fid), "proposals": props,
                         "trajectory": json.loads(traj[0]["json"]) if traj else None, "target": store.get("target", f["target_id"]),
                         "label": label[0]["label"] if label else None})
@@ -286,11 +286,14 @@ def create_app(cfg) -> Flask:
     def agents():
         w, p = scope(request.args)
         q = f"FROM trajectories t JOIN findings f ON f.finding_id=t.finding_id WHERE {w}"
-        outcomes = store.rows(f"SELECT t.outcome, COUNT(*) n {q} GROUP BY t.outcome", tuple(p))
-        rounds = store.rows(f"SELECT json_array_length(json_extract(t.json,'$.rounds')) r, COUNT(*) n {q} AND t.outcome='verified_fix' GROUP BY r ORDER BY r", tuple(p))
+        tp = p
+        if request.args.get("run"):        # a finding keeps one trajectory per run; count only this run's
+            q, tp = q + " AND t.run_id = ?", p + [request.args["run"]]
+        outcomes = store.rows(f"SELECT t.outcome, COUNT(*) n {q} GROUP BY t.outcome", tuple(tp))
+        rounds = store.rows(f"SELECT json_array_length(json_extract(t.json,'$.rounds')) r, COUNT(*) n {q} AND t.outcome='verified_fix' GROUP BY r ORDER BY r", tuple(tp))
         cost = store.rows(f"SELECT AVG(json_extract(t.json,'$.n_verifier_calls')) calls, AVG(json_extract(t.json,'$.n_attempts')) attempts, "
-                          f"AVG(json_extract(t.json,'$.wall_s')) wall {q}", tuple(p))[0]
-        by_rule = store.rows(f"SELECT f.rule_id, COUNT(*) n, SUM(t.outcome='verified_fix') ok {q} GROUP BY f.rule_id ORDER BY n DESC LIMIT 14", tuple(p))
+                          f"AVG(json_extract(t.json,'$.wall_s')) wall {q}", tuple(tp))[0]
+        by_rule = store.rows(f"SELECT f.rule_id, COUNT(*) n, SUM(t.outcome='verified_fix') ok {q} GROUP BY f.rule_id ORDER BY n DESC LIMIT 14", tuple(tp))
         fails = store.rows("SELECT substr(json_extract(v.json,'$.verifiers.V1.status'),1,4) v1, json_extract(v.json,'$.verifiers.V2.status') v2, "
                            "json_extract(v.json,'$.verifiers.V3.status') v3, json_extract(v.json,'$.verifiers.V4.status') v4, COUNT(*) n "
                            "FROM verdicts v WHERE v.verified=0 GROUP BY v1, v2, v3, v4")

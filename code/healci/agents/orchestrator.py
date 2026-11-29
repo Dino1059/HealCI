@@ -74,7 +74,7 @@ class Orchestrator:
         f["status"] = "validated"
         pctx = build_pctx(f, target, observations)
         ft = f["features"]
-        traj = {"schema_version": SCHEMA_VERSION, "traj_id": "t-" + short_hash(f["finding_id"], self.actor.name), "finding_id": f["finding_id"],
+        traj = {"schema_version": SCHEMA_VERSION, "traj_id": "t-" + short_hash(f["run_id"], f["finding_id"], self.actor.name), "finding_id": f["finding_id"],
                 "run_id": f["run_id"], "rounds": [], "outcome": "unresolved", "n_attempts": 0, "n_verifier_calls": 0, "wall_s": 0.0,
                 "config": {"actor": self.actor.name, "rounds": b.max_rounds, "n": b.n_candidates, "tau": b.tau, "critic": b.use_critic},
                 "data_origin": f["data_origin"]}

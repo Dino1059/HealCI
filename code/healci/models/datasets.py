@@ -114,7 +114,7 @@ def build_critic(store, out: Path) -> dict:
             continue
         k = (f["run_id"], f["target_id"])
         if k not in obs_cache:
-            obs_cache[k] = store.all("observation", "WHERE run_id=? AND target_id=?", k)
+            obs_cache[k] = store.observations_of_run(*k)
         t = store.get("target", f["target_id"])
         a = store.get("assessment", f["finding_id"])
         pctx = build_pctx(f, t, obs_cache[k])
@@ -141,7 +141,7 @@ def build_actor_sft(store, out: Path) -> dict:
             continue
         k = (f["run_id"], f["target_id"])
         if k not in obs_cache:
-            obs_cache[k] = store.all("observation", "WHERE run_id=? AND target_id=?", k)
+            obs_cache[k] = store.observations_of_run(*k)
         pctx = build_pctx(f, store.get("target", f["target_id"]), obs_cache[k])
         rows.append({"schema_version": SCHEMA_VERSION, "finding_id": f["finding_id"], "prompt": helper.prompt(f, a, pctx, None),
                      "completion": canonical_json({"ops": p["ops"], "rationale": p["rationale"]}), "split": site_split(f["target_id"]),
