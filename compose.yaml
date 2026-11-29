@@ -1,0 +1,104 @@
+# HealCI. One published port (the front end); every other service is reachable only on the private network below.
+#
+#   docker compose up -d --build            dashboard on http://127.0.0.1:${HEALCI_PORT:-8765}
+#   docker compose run --rm cli <command>   the healci CLI against the same data (profile "tools")
+#   docker compose --profile llm up -d      adds the local Ollama service (profile "llm")
+#   docker/seed-data.sh                     copies an existing ./data into the data volume
+#
+# Settings come from the environment or a .env file next to this one; see .env.example.
+name: healci
+
+x-backend: &backend
+  image: healci-backend:local
+  build:
+    context: .
+    dockerfile: docker/api.Dockerfile
+  # Linux hosts: set HEALCI_UID/HEALCI_GID to your own ids so files written to ./data belong to you.
+  user: "${HEALCI_UID:-10001}:${HEALCI_GID:-10001}"
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  environment:
+    # Default config keeps writable outputs on the data volume (container root is read-only).
+    HEALCI_CONFIG: ${HEALCI_CONFIG:-/app/config/docker.yaml}
+    HEALCI_OLLAMA_URL: ${HEALCI_OLLAMA_URL:-http://ollama:11434}
+    # For the OpenAI-compatible actor inside the container: HEALCI_LLM_BASE_URL + HEALCI_LLM_API_KEY.
+    HEALCI_LLM_BASE_URL: ${HEALCI_LLM_BASE_URL:-}
+    HEALCI_LLM_API_KEY: ${HEALCI_LLM_API_KEY:-}
+    NVD_API_KEY: ${NVD_API_KEY:-}
+  volumes:
+    # All state (KB, store, datasets, models, reports) lives in a named volume, not in the image and not in a host folder.
+    # A named volume needs no host-folder permission (Docker Desktop on macOS cannot bind-mount ~/Downloads, for one) and
+    # keeps SQLite on the VM's own disk. config/ and targets/ are baked into the image: rebuild after editing them,
+    # or add compose.bind.yaml to mount them (and ./data) live. Import existing data with docker/seed-data.sh.
+    - healci-data:/app/data
+  networks: [private]
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    image: healci-web:local
+    # The ONLY published port. Loopback by default: the dashboard has no login, so do not bind it to a shared network.
+    ports:
+      - "${HEALCI_BIND:-127.0.0.1}:${HEALCI_PORT:-8765}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+    networks: [private]
+
+  api:
+    <<: *backend
+    # `expose` only documents the port: it is reachable from `web` over the private network and from nowhere else.
+    expose: ["9100"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9100/api/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  # One-shot commands: docker compose run --rm cli kb-collect | kb-build | lab-run | train | experiments | scan ...
+  cli:
+    <<: *backend
+    profiles: [tools]
+    entrypoint: ["healci"]
+    command: ["--help"]
+
+  # Optional local LLM actor. On a Mac, containers cannot use the GPU, so prefer the native Ollama there:
+  # leave this profile off and set HEALCI_OLLAMA_URL=http://host.docker.internal:11434.
+  ollama:
+    profiles: [llm]
+    image: ollama/ollama:0.40.14
+    expose: ["11434"]
+    volumes:
+      - ollama-models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+    networks: [private]
+
+networks:
+  # A user-defined bridge: service names resolve (api, ollama), nothing here is published to the host,
+  # and containers keep outbound access, which the scanner and the KB collectors need.
+  private: {}
+
+volumes:
+  ollama-models: {}
+  healci-data: {}

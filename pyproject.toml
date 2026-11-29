@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "healci"
+version = "0.1.0"
+description = "Multi-agent, knowledge-grounded vulnerability detection, severity assessment and self-healing (bachelor's thesis prototype — student package)"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy",
+  "scipy",
+  "scikit-learn",
+  "joblib",
+  "httpx",          # also the transport for the ollama / openai LLM actors
+  "flask",
+  "pyyaml",
+  "beautifulsoup4",
+  "jsonschema",
+  "cryptography",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+serve = ["gunicorn"]
+track = ["wandb"]            # optional: log training/experiments to Weights & Biases
+viz = ["matplotlib"]        # optional: static charts from visualisation/plot_results.py
+
+[project.scripts]
+healci = "healci.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["code"]
+
+[tool.setuptools.package-data]
+"healci.dashboard" = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

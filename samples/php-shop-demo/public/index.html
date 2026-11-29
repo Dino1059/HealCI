@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The platform advertises itself (and its outdated version) in the generator tag,
+       exactly as a stock PrestaShop 1.6 install does. HealCI reads this passively. -->
+  <meta name="generator" content="PrestaShop 1.6.1.4">
+  <title>Cửa Hàng Huyền — Demo Storefront</title>
+
+  <!-- Front-end libraries pinned to old versions and loaded from CDNs without
+       Subresource Integrity (SRI) — a very common small-business pattern. -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/themes/shop/css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-default">
+    <div class="container">
+      <a class="navbar-brand" href="/">Cửa Hàng Huyền</a>
+      <!-- Login box posts a password over plain HTTP (action resolves to http://). -->
+      <form class="navbar-form navbar-right" action="/account/login" method="post">
+        <input type="text" name="email" placeholder="Email" class="form-control">
+        <input type="password" name="password" placeholder="Mật khẩu" class="form-control">
+        <button type="submit" class="btn btn-default">Đăng nhập</button>
+      </form>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Sản phẩm nổi bật</h1>
+    <div class="row" id="product-list">
+      <!-- In the live app this block is rendered by public/index.php from src/Product.php. -->
+      <div class="col-sm-4"><div class="thumbnail"><div class="caption"><h3>Áo thun</h3><p>199.000₫</p></div></div></div>
+      <div class="col-sm-4"><div class="thumbnail"><div class="caption"><h3>Giày sneaker</h3><p>750.000₫</p></div></div></div>
+      <div class="col-sm-4"><div class="thumbnail"><div class="caption"><h3>Balo</h3><p>420.000₫</p></div></div></div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.19.3/moment.min.js"></script>
+  <script src="/themes/shop/js/app.js"></script>
+</body>
+</html>

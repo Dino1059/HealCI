@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://healci.local/schemas/scan_run/1.0",
+  "title": "scan_run",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "started_at": {
+      "type": "string"
+    },
+    "finished_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "profile": {
+      "type": "string",
+      "enum": [
+        "passive",
+        "active_light"
+      ]
+    },
+    "kb_snapshot": {
+      "type": "string"
+    },
+    "scanner_version": {
+      "type": "string"
+    },
+    "config_hash": {
+      "type": "string"
+    },
+    "target_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "running",
+        "done",
+        "failed",
+        "partial"
+      ]
+    },
+    "counts": {
+      "type": "object",
+      "properties": {
+        "targets": {
+          "type": "integer"
+        },
+        "observations": {
+          "type": "integer"
+        },
+        "findings": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "targets",
+        "observations",
+        "findings"
+      ],
+      "additionalProperties": false
+    },
+    "refused": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "target",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "data_origin": {
+      "type": "string",
+      "enum": [
+        "kb_public",
+        "lab_synthetic",
+        "lab_public",
+        "consented",
+        "passive_public"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "started_at",
+    "finished_at",
+    "profile",
+    "kb_snapshot",
+    "scanner_version",
+    "config_hash",
+    "target_ids",
+    "status",
+    "counts",
+    "refused",
+    "data_origin"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,7 @@
+# Baseline actor: the deterministic template cascade (no LLM, no server).
+# Fast and reproducible — the ceiling for the built-in patch catalog.
+#
+#   healci --config config/experiments/actor_rules.yaml lab-run --n 100 --seed 7 --actor rules
+agents:
+  llm:
+    backend: rules

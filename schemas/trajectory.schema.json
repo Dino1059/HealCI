@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://healci.local/schemas/trajectory/1.0",
+  "title": "trajectory",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "traj_id": {
+      "type": "string"
+    },
+    "finding_id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "rounds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "round": {
+            "type": "integer"
+          },
+          "proposal_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "critic_scores": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "selected": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "verdict": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "critique": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "round",
+          "proposal_ids",
+          "critic_scores",
+          "selected",
+          "verdict",
+          "critique"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "verified_fix",
+        "advice_only",
+        "unresolved",
+        "escalated"
+      ]
+    },
+    "n_attempts": {
+      "type": "integer"
+    },
+    "n_verifier_calls": {
+      "type": "integer"
+    },
+    "wall_s": {
+      "type": "number"
+    },
+    "config": {
+      "type": "object"
+    },
+    "data_origin": {
+      "type": "string",
+      "enum": [
+        "kb_public",
+        "lab_synthetic",
+        "lab_public",
+        "consented",
+        "passive_public"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "traj_id",
+    "finding_id",
+    "run_id",
+    "rounds",
+    "outcome",
+    "n_attempts",
+    "n_verifier_calls",
+    "wall_s",
+    "config",
+    "data_origin"
+  ],
+  "additionalProperties": false
+}

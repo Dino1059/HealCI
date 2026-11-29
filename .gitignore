@@ -1,0 +1,12 @@
+# local-only files
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+wandb/
+data/
+note.md
+CLAUDE.md
+.claude/
+.DS_Store

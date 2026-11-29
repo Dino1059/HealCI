@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://healci.local/schemas/kb_cve/1.0",
+  "title": "kb_cve",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "cve_id": {
+      "type": "string"
+    },
+    "published": {
+      "type": "string"
+    },
+    "last_modified": {
+      "type": "string"
+    },
+    "vuln_status": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "cwe": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cvss": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "string"
+            },
+            "score": {
+              "type": "number"
+            },
+            "vector": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string",
+              "enum": [
+                "nvd",
+                "cna"
+              ]
+            }
+          },
+          "required": [
+            "version",
+            "score",
+            "vector",
+            "severity",
+            "source"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "cpe": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "vendor": {
+            "type": "string"
+          },
+          "product": {
+            "type": "string"
+          },
+          "start_incl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "start_excl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "end_incl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "end_excl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "exact": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "vendor",
+          "product",
+          "start_incl",
+          "start_excl",
+          "end_incl",
+          "end_excl",
+          "exact"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "kev": {
+      "type": "boolean"
+    },
+    "kev_date_added": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "epss": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "epss_percentile": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "data_origin": {
+      "const": "kb_public"
+    }
+  },
+  "required": [
+    "schema_version",
+    "cve_id",
+    "published",
+    "last_modified",
+    "vuln_status",
+    "description",
+    "cwe",
+    "cvss",
+    "cpe",
+    "kev",
+    "kev_date_added",
+    "epss",
+    "epss_percentile",
+    "data_origin"
+  ],
+  "additionalProperties": false
+}

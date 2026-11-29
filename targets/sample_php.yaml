@@ -1,0 +1,14 @@
+# Local demo target: the intentionally-outdated PHP storefront in
+# samples/php-shop-demo/, served by its serve.py on 127.0.0.1:8099.
+#
+# basis: lab_local keeps it inside the scope guard's localhost allowance
+# (src/healci/scan/scope.py) — nothing is ever sent off this machine. Because it
+# is lab_local, active_light is permitted, so the scanner may probe for the
+# exposed .env / .git / backup files as well as reading the home page.
+- url: http://localhost:8099/
+  authorization:
+    basis: lab_local
+    ref: "samples/php-shop-demo (local demo app, synthetic)"
+    max_profile: active_light
+  org: {sector: retail-ecommerce, size: micro, province: Hà Nội}
+  tags: [demo, php, lab-local]

@@ -1,0 +1,27 @@
+# A fine-tuned actor you trained yourself, served behind an OpenAI-compatible endpoint.
+#
+# Pipeline (see docs/ACTOR_TRAINING.md and experiments/60_actor_sft.sh):
+#   1. healci export-sft --version v2                 # -> data/datasets/v2/sft_jsonl/
+#   2. LoRA fine-tune a code model on that JSONL (mlx-lm, axolotl, peft, ...)
+#   3. serve the adapter/merged model behind vLLM or llama.cpp (OpenAI-compatible)
+#   4. point this config at it and compare with the prompt-only baseline on HELD-OUT seeds
+#
+# Run:
+#   healci --config config/experiments/actor_finetuned.yaml lab-run --n 150 --seed 901 --actor openai
+#   healci --config config/experiments/actor_finetuned.yaml experiments --seed 902
+#
+# Adopt the fine-tune only if its V1 pass rate and single-shot verified rate beat the
+# prompt-only baseline at equal or lower cost (docs/ACTOR_TRAINING.md "Gate").
+agents:
+  llm:
+    backend: openai
+    openai_base_url: http://localhost:8000/v1
+    model: healci-actor-lora-v2            # whatever name you gave the served fine-tune
+    temperature: 0.4                        # a tuned actor usually wants a lower temperature
+    timeout_s: 120
+    api_key_env: HEALCI_LLM_API_KEY
+  # Keep the trained critic/validator fixed so the comparison isolates the actor.
+  models:
+    critic: latest
+    validator: latest
+    severity: latest

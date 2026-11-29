@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HealCI Monitor</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true"></span><strong>HealCI</strong><span class="sub">Monitor</span></div>
+  <nav id="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" data-tab="overview">Overview</button>
+    <button role="tab" data-tab="findings">Findings</button>
+    <button role="tab" data-tab="targets">Targets &amp; scan</button>
+    <button role="tab" data-tab="pipeline">Data pipeline</button>
+    <button role="tab" data-tab="agents">Agents &amp; models</button>
+  </nav>
+  <div class="spacer"></div>
+  <span id="kbchip" class="chip" title="Knowledge-base snapshot"></span>
+  <button id="theme" class="ghost" aria-label="Toggle colour theme">Theme</button>
+</header>
+
+<div class="filters" role="search" aria-label="Filters">
+  <label>Data origin
+    <select id="f-origin">
+      <option value="all">All</option>
+      <option value="real">Real sites only (not synthetic)</option>
+      <option value="lab_synthetic">Synthetic lab</option>
+      <option value="lab_public">Public test sites</option>
+      <option value="consented">Consented</option>
+      <option value="passive_public">Passive public</option>
+    </select>
+  </label>
+  <label>Scan run <select id="f-run"><option value="">All runs</option></select></label>
+  <label class="only-findings">Severity
+    <select id="f-sev"><option value="">Any</option><option>critical</option><option>high</option><option>medium</option><option>low</option><option>info</option></select>
+  </label>
+  <label class="only-findings">Status
+    <select id="f-status"><option value="">Any</option><option>mitigated</option><option>validated</option><option>open</option></select>
+  </label>
+  <label class="only-findings grow">Search <input id="f-q" type="search" placeholder="rule, title or evidence"></label>
+</div>
+<div id="banner" class="banner" hidden></div>
+
+<main id="view" aria-live="polite"></main>
+<aside id="drawer" class="drawer" hidden aria-label="Finding detail"></aside>
+<div id="tip" class="tip" hidden role="tooltip"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

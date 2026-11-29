@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://healci.local/schemas/assessment/1.0",
+  "title": "assessment",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "finding_id": {
+      "type": "string"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "info"
+      ]
+    },
+    "sr0": {
+      "type": "object",
+      "properties": {
+        "band": {
+          "type": "string",
+          "enum": [
+            "critical",
+            "high",
+            "medium",
+            "low",
+            "info"
+          ]
+        },
+        "cvss_score": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "cvss_vector": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "nvd",
+            "cna",
+            "model",
+            "rubric"
+          ]
+        }
+      },
+      "required": [
+        "band",
+        "cvss_score",
+        "cvss_vector",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "sr1": {
+      "type": "object",
+      "properties": {
+        "band": {
+          "type": "string",
+          "enum": [
+            "critical",
+            "high",
+            "medium",
+            "low",
+            "info"
+          ]
+        },
+        "adjustments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "factor": {
+                "type": "string"
+              },
+              "delta": {
+                "type": "integer"
+              },
+              "value": {}
+            },
+            "required": [
+              "factor",
+              "delta",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "band",
+        "adjustments"
+      ],
+      "additionalProperties": false
+    },
+    "kev": {
+      "type": "boolean"
+    },
+    "epss": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "producer": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "rule",
+            "model"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "assessed_at": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "finding_id",
+    "severity",
+    "sr0",
+    "sr1",
+    "kev",
+    "epss",
+    "rationale",
+    "producer",
+    "assessed_at"
+  ],
+  "additionalProperties": false
+}

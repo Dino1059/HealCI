@@ -1,0 +1,18 @@
+# Control WHICH trained checkpoints the agents load (the "different type of models" lever).
+#
+# Each role may be:
+#   latest       newest version that beat its baseline gate (the default)
+#   <version>    an exact checkpoint under data/models/<name>/<version>/  (gate skipped)
+#   off          ignore the model and use the documented heuristic
+#
+# See what is available:  healci models
+# Then run, e.g.:
+#   healci --config config/experiments/models_pinned.yaml experiments --seed 900
+#
+# Use this to reproduce an old result (pin a version), to A/B two trained critics, or to
+# measure how much a learned model buys over its heuristic (set it to off).
+agents:
+  models:
+    critic: latest             # e.g. 20261104T214026 to pin an exact critic
+    validator: "off"           # use the hand-written heuristic validator instead of the model (quote it: bare off is YAML false)
+    severity: latest

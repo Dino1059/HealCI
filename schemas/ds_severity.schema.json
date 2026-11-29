@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://healci.local/schemas/ds_severity/1.0",
+  "title": "ds_severity",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "cve_id": {
+      "type": "string"
+    },
+    "published": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string"
+    },
+    "cwe": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "label": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "label_source": {
+      "type": "string",
+      "enum": [
+        "nvd",
+        "cna"
+      ]
+    },
+    "split": {
+      "type": "string",
+      "enum": [
+        "train",
+        "val",
+        "test"
+      ]
+    },
+    "data_origin": {
+      "const": "kb_public"
+    }
+  },
+  "required": [
+    "schema_version",
+    "cve_id",
+    "published",
+    "text",
+    "cwe",
+    "label",
+    "label_source",
+    "split",
+    "data_origin"
+  ],
+  "additionalProperties": false
+}

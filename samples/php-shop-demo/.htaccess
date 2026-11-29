@@ -1,0 +1,16 @@
+# Apache config shipped with the shop.
+#
+# Note what is MISSING here, which is why the live site is insecure and why HealCI
+# flags it: no HTTPS redirect, no security headers, and no rule blocking the dot-files
+# and backups that sit in the web root (.env, .git/, *.sql). A hardened config would
+# add the Header set / RewriteRule lines that the HealCI report proposes.
+
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]
+
+DirectoryIndex index.php index.html
+
+# ServerTokens / ServerSignature left at the Apache defaults, so the Server: and
+# X-Powered-By: banners leak the exact Apache/PHP versions.

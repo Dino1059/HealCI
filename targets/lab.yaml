@@ -1,0 +1,43 @@
+# Sites that are published by their owners for testing scanners and TLS clients.
+# basis lab_public needs an evidence_url showing that. These are limited to the passive profile.
+# Add nothing here that you do not have the same kind of evidence for.
+- url: https://expired.badssl.com/
+  authorization: {basis: lab_public, ref: badssl.com test host, evidence_url: "https://badssl.com/", max_profile: passive}
+  org: {sector: tls-test-host, size: unknown}
+  tags: [tls-test]
+- url: https://self-signed.badssl.com/
+  authorization: {basis: lab_public, ref: badssl.com test host, evidence_url: "https://badssl.com/", max_profile: passive}
+  org: {sector: tls-test-host, size: unknown}
+  tags: [tls-test]
+- url: https://wrong.host.badssl.com/
+  authorization: {basis: lab_public, ref: badssl.com test host, evidence_url: "https://badssl.com/", max_profile: passive}
+  org: {sector: tls-test-host, size: unknown}
+  tags: [tls-test]
+- url: https://untrusted-root.badssl.com/
+  authorization: {basis: lab_public, ref: badssl.com test host, evidence_url: "https://badssl.com/", max_profile: passive}
+  org: {sector: tls-test-host, size: unknown}
+  tags: [tls-test]
+- url: https://badssl.com/
+  authorization: {basis: lab_public, ref: badssl.com test host, evidence_url: "https://badssl.com/", max_profile: passive}
+  org: {sector: tls-test-host, size: unknown}
+  tags: [tls-test]
+- url: http://testphp.vulnweb.com/
+  authorization: {basis: lab_public, ref: Acunetix intentionally vulnerable test site, evidence_url: "http://www.vulnweb.com/", max_profile: passive}
+  org: {sector: scanner-test-site, size: unknown}
+  tags: [vulnerable-by-design]
+- url: http://testhtml5.vulnweb.com/
+  authorization: {basis: lab_public, ref: Acunetix intentionally vulnerable test site, evidence_url: "http://www.vulnweb.com/", max_profile: passive}
+  org: {sector: scanner-test-site, size: unknown}
+  tags: [vulnerable-by-design]
+- url: http://scanme.nmap.org/
+  authorization: {basis: lab_public, ref: Nmap project host that permits scanning, evidence_url: "http://scanme.nmap.org/", max_profile: passive}
+  org: {sector: scanner-test-site, size: unknown}
+  tags: [scan-permitted]
+- url: https://example.com/
+  authorization: {basis: lab_public, ref: IANA reserved example domain, evidence_url: "https://www.iana.org/help/example-domains", max_profile: passive}
+  org: {sector: documentation-domain, size: unknown}
+  tags: [reference]
+- url: http://neverssl.com/
+  authorization: {basis: lab_public, ref: plain-HTTP test site, evidence_url: "http://neverssl.com/", max_profile: passive}
+  org: {sector: http-test-site, size: unknown}
+  tags: [reference]

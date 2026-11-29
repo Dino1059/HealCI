@@ -1,0 +1,4 @@
+# Overrides applied inside the container (compose sets HEALCI_CONFIG to this file).
+# The container root filesystem is read-only; only the mounted data volume (/app/data) is
+# writable. So keep generated outputs (reports, experiment results) on that volume.
+outputs_dir: data/outputs      # -> /app/data/outputs, inside the writable healci-data volume

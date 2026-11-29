@@ -1,0 +1,74 @@
+# HealCI default configuration. Override with --config or HEALCI_CONFIG.
+# This is the base config; override any key with `--config my.yaml` (merged on top of this)
+# or the HEALCI_CONFIG environment variable. Ready-made overrides live in config/experiments/.
+data_dir: data          # inputs: KB, datasets, trained checkpoints (data/models/)
+outputs_dir: outputs    # outputs: owner reports (outputs/reports/), experiment results (outputs/experiments/)
+
+kb:
+  # Agents only see CVEs published before this date (the T0 view). Evaluation
+  # uses CVEs published on or after it. Chosen to postdate the training data of
+  # the local open-weight models (Qwen2.5 family, DeepSeek-Coder-V2).
+  t0_cutoff: "2025-01-01"
+  nvd_since: "2016-01-01"
+  osv_ecosystems: [npm, Packagist]
+  # Optional: export NVD_API_KEY to speed up NVD paging (about 8x faster).
+
+scan:
+  # Hard process gates. passive_public targets (no owner consent) are refused
+  # unless BOTH of these are filled in. See docs/ETHICS_AND_SCOPE.md.
+  contact_email: ""      # shown in the User-Agent so site owners can reach us
+  opt_out_url: ""        # page that explains how to be excluded
+  ethics_ref: ""         # ethics approval / supervisor sign-off reference
+  timeout_s: 10
+  rate_limit_per_host_s: 1.0     # minimum gap between requests to one host
+  concurrency: 4
+  max_body_bytes: 1048576        # homepage body cap
+  max_redirects: 3
+  # Never scanned, whatever the registry says.
+  denylist_suffixes: [".gov.vn", ".mil.vn", ".gov", ".mil", ".edu.vn"]
+
+agents:
+  max_rounds: 3          # actor-critic retries per finding
+  n_candidates: 4        # proposals sampled per round
+  critic_threshold: 0.5  # tau: below this the proposal is not sent to the verifiers
+
+  # --- The ACTOR: who proposes the patch (pi(a|s)) ------------------------------------
+  # Choose at the command line with `--actor rules|sampler|ollama|openai`. 'rules' and
+  # 'sampler' need no model server; 'ollama' and 'openai' use the settings below. The
+  # 'openai' backend is the general way to plug in ANY custom LLM served behind an
+  # OpenAI-compatible endpoint (vLLM, llama.cpp, LM Studio, text-generation-webui,
+  # Ollama's /v1, or a hosted provider) — including an actor you fine-tuned yourself
+  # (docs/ACTOR_TRAINING.md). See config/experiments/ for ready-to-use examples.
+  llm:
+    backend: rules                      # default actor when a command does not pass --actor
+    model: qwen2.5:14b-instruct         # model name/tag the server exposes
+    temperature: 0.7
+    timeout_s: 120
+    ollama_url: http://localhost:11434               # used by --actor ollama   (override: HEALCI_OLLAMA_URL)
+    openai_base_url: http://localhost:8000/v1        # used by --actor openai   (override: HEALCI_LLM_BASE_URL)
+    api_key_env: HEALCI_LLM_API_KEY     # name of the env var holding the API key, if the endpoint needs one
+                                        # (the key itself is NEVER stored in this file)
+
+  # --- The learned role models: which trained CHECKPOINTS the agents load -------------
+  # Each role may be: 'latest' (newest version that beat its baseline gate),
+  # a specific version timestamp under data/models/<name>/<version>/ (gate skipped,
+  # for reproducing or comparing checkpoints), or 'off' (ignore the model, use the
+  # documented heuristic). `--no-models` on a command forces every role to 'off'.
+  # List what is available with `healci models`.
+  models:
+    validator: latest    # M-V  (gradient-boosted trees; heuristic fallback)
+    severity: latest     # M-S  (text + CWE -> CVSS band)
+    critic: latest       # M-C  (Q(s,a) ~ Pr(verified); uninformative 0.5 fallback)
+
+severity:
+  epss_threshold: 0.1    # theta_e for the SR1 context bump
+
+# Optional experiment tracking with Weights & Biases (see code/healci/tracking.py).
+# Off by default so nothing needs a W&B account. Turn on here, with HEALCI_WANDB=1,
+# or per-command with --wandb. project/entity/mode are overridden by the matching
+# WANDB_* environment variables when those are set.
+wandb:
+  enabled: false
+  project: healci
+  entity: ""             # your W&B team or username; blank = your default
+  mode: online           # online | offline | disabled (offline needs no account)

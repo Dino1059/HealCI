@@ -1,0 +1,23 @@
+# ANY OpenAI-compatible server as the actor. This is the general way to plug a custom LLM
+# into the actor-critic loop. The same config works for:
+#
+#   vLLM                 python -m vllm.entrypoints.openai.api_server --model <HF-model> --port 8000
+#   llama.cpp server     ./llama-server -m model.gguf --port 8000           (base_url .../v1)
+#   LM Studio            start its local server (OpenAI-compatible), note the port
+#   text-generation-webui  enable the OpenAI extension
+#   Ollama (OpenAI mode) base_url: http://localhost:11434/v1
+#   a hosted provider    base_url + an API key in the environment (see api_key_env)
+#
+# Run:
+#   export HEALCI_LLM_API_KEY=...        # only if your endpoint requires a key; omit for local servers
+#   healci --config config/experiments/actor_openai_vllm.yaml lab-run --n 100 --seed 7 --actor openai
+#
+# Override the URL without editing this file:  HEALCI_LLM_BASE_URL=http://host:8000/v1
+agents:
+  llm:
+    backend: openai
+    openai_base_url: http://localhost:8000/v1
+    model: Qwen/Qwen2.5-14B-Instruct       # the name your server exposes (HF id, gguf alias, etc.)
+    temperature: 0.7
+    timeout_s: 120
+    api_key_env: HEALCI_LLM_API_KEY        # key read from this env var; never stored in YAML

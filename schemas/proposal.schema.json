@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://healci.local/schemas/proposal/1.0",
+  "title": "proposal",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "proposal_id": {
+      "type": "string"
+    },
+    "finding_id": {
+      "type": "string"
+    },
+    "round": {
+      "type": "integer"
+    },
+    "index": {
+      "type": "integer"
+    },
+    "action_class": {
+      "type": "string",
+      "enum": [
+        "A0",
+        "A1",
+        "A2",
+        "A3"
+      ]
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "server_config",
+        "dependency_upgrade",
+        "content_change",
+        "advice"
+      ]
+    },
+    "ops": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "op": {
+            "type": "string"
+          },
+          "args": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "op",
+          "args"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "rendered": {
+      "type": "object"
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "actor": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "rules",
+            "llm",
+            "mutator"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "temperature": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "temperature"
+      ],
+      "additionalProperties": false
+    },
+    "critic": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "score": {
+              "type": "number"
+            },
+            "critique": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "model": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "score",
+            "critique",
+            "model"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "created_at": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "proposal_id",
+    "finding_id",
+    "round",
+    "index",
+    "action_class",
+    "kind",
+    "ops",
+    "rendered",
+    "rationale",
+    "actor",
+    "critic",
+    "created_at"
+  ],
+  "additionalProperties": false
+}

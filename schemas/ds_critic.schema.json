@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://healci.local/schemas/ds_critic/1.0",
+  "title": "ds_critic",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "proposal_id": {
+      "type": "string"
+    },
+    "finding_id": {
+      "type": "string"
+    },
+    "features": {
+      "type": "object"
+    },
+    "label_verified": {
+      "type": "boolean"
+    },
+    "round": {
+      "type": "integer"
+    },
+    "split": {
+      "type": "string",
+      "enum": [
+        "train",
+        "val",
+        "test"
+      ]
+    },
+    "group": {
+      "type": "string"
+    },
+    "data_origin": {
+      "type": "string",
+      "enum": [
+        "kb_public",
+        "lab_synthetic",
+        "lab_public",
+        "consented",
+        "passive_public"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "proposal_id",
+    "finding_id",
+    "features",
+    "label_verified",
+    "round",
+    "split",
+    "group",
+    "data_origin"
+  ],
+  "additionalProperties": false
+}

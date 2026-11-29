@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://healci.local/schemas/observation/1.0",
+  "title": "observation",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "obs_id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "target_id": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "dns",
+        "http_response",
+        "tls",
+        "cookies",
+        "html_assets",
+        "tech",
+        "path_probe"
+      ]
+    },
+    "collected_at": {
+      "type": "string"
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "method",
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "data": {
+      "type": "object"
+    },
+    "redaction": {
+      "type": "object",
+      "properties": {
+        "applied": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "applied",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "data_origin": {
+      "type": "string",
+      "enum": [
+        "kb_public",
+        "lab_synthetic",
+        "lab_public",
+        "consented",
+        "passive_public"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "obs_id",
+    "run_id",
+    "target_id",
+    "kind",
+    "collected_at",
+    "request",
+    "data",
+    "redaction",
+    "data_origin"
+  ],
+  "additionalProperties": false
+}

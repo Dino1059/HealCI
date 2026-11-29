@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://healci.local/schemas/target/1.0",
+  "title": "target",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    },
+    "host": {
+      "type": "string"
+    },
+    "org": {
+      "type": "object",
+      "properties": {
+        "sector": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "micro",
+            "small",
+            "medium",
+            "unknown"
+          ]
+        },
+        "province": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "sector",
+        "size",
+        "province"
+      ],
+      "additionalProperties": false
+    },
+    "authorization": {
+      "type": "object",
+      "properties": {
+        "basis": {
+          "type": "string",
+          "enum": [
+            "lab_local",
+            "lab_public",
+            "consented",
+            "passive_public"
+          ]
+        },
+        "ref": {
+          "type": "string"
+        },
+        "evidence_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "granted_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "max_profile": {
+          "type": "string",
+          "enum": [
+            "passive",
+            "active_light"
+          ]
+        }
+      },
+      "required": [
+        "basis",
+        "ref",
+        "evidence_url",
+        "granted_at",
+        "max_profile"
+      ],
+      "additionalProperties": false
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "data_origin": {
+      "type": "string",
+      "enum": [
+        "kb_public",
+        "lab_synthetic",
+        "lab_public",
+        "consented",
+        "passive_public"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "url",
+    "host",
+    "org",
+    "authorization",
+    "tags",
+    "data_origin"
+  ],
+  "additionalProperties": false
+}

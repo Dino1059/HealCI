@@ -1,0 +1,9 @@
+# Registry of small and medium enterprise websites. This file is a TEMPLATE: copy it to sme_vn.csv and fill it in.
+# Never add a site you cannot justify in the `basis` and `ref` columns. See docs/ETHICS_AND_SCOPE.md.
+#
+# basis:       consented       the owner gave written consent (ref = consent form id, granted_at = date YYYY-MM-DD)
+#              passive_public  no consent; browser-equivalent requests only; needs scan.contact_email, scan.opt_out_url and
+#                              scan.ethics_ref to be set in the config, and an ethics/supervisor sign-off for the list
+# max_profile: passive | active_light   (active_light is only honoured for consented sites)
+# size:        micro | small | medium | unknown
+domain,sector,size,province,basis,ref,granted_at,max_profile

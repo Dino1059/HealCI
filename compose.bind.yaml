@@ -1,0 +1,18 @@
+# Optional overlay: mount host folders instead of using the data volume and the files baked into the image.
+#
+#   docker compose -f compose.yaml -f compose.bind.yaml up -d
+#   (or put COMPOSE_FILE=compose.yaml:compose.bind.yaml in .env)
+#
+# Gains: ./data is visible on the host, and edits to config/ (scan gates, opt-out list) and targets/ (registries) apply
+# without a rebuild. Needs: Docker allowed to read this folder (macOS: Docker Desktop must have access to the folder,
+# which ~/Downloads, ~/Desktop and ~/Documents deny by default), and no host process using ./data/healci.sqlite at the
+# same time (stop any host `healci serve`).
+x-binds: &binds
+  volumes:
+    - ./data:/app/data
+    - ./config:/app/config:ro
+    - ./targets:/app/targets:ro
+
+services:
+  api: *binds
+  cli: *binds

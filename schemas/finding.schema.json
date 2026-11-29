@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://healci.local/schemas/finding/1.0",
+  "title": "finding",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "finding_id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "target_id": {
+      "type": "string"
+    },
+    "rule_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "transport",
+        "headers",
+        "cookies",
+        "content",
+        "component",
+        "exposure",
+        "config"
+      ]
+    },
+    "cwe": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cve": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "component": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "source": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "ecosystem": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "version",
+            "source",
+            "confidence",
+            "ecosystem"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "obs_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excerpt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "obs_ids",
+        "excerpt"
+      ],
+      "additionalProperties": false
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "kb_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "dedupe_key": {
+      "type": "string"
+    },
+    "features": {
+      "type": "object"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "validated",
+        "rejected",
+        "mitigated",
+        "accepted_risk"
+      ]
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "data_origin": {
+      "type": "string",
+      "enum": [
+        "kb_public",
+        "lab_synthetic",
+        "lab_public",
+        "consented",
+        "passive_public"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "finding_id",
+    "run_id",
+    "target_id",
+    "rule_id",
+    "title",
+    "category",
+    "cwe",
+    "cve",
+    "component",
+    "evidence",
+    "confidence",
+    "kb_refs",
+    "dedupe_key",
+    "features",
+    "status",
+    "created_at",
+    "data_origin"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,2 @@
+# One host or registrable domain per line. Anything listed here is never scanned, whatever the registry says.
+# Add a domain here as soon as its owner asks to be excluded.

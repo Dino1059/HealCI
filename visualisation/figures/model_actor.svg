@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420">
+<rect x="0" y="0" width="920" height="420" fill="#ffffff"/>
+<text x="460.0" y="26" font-family="Helvetica" font-size="13" font-weight="bold" fill="#1C2531" text-anchor="middle">Actor model (M-A) and the modifications it needs for guarded remediation</text>
+<rect x="20" y="60" width="150" height="58" rx="5" fill="#EEE9F8" stroke="#7A52C7" stroke-width="1.2"/>
+<text x="95.0" y="86.1" font-family="Helvetica" font-size="11" font-weight="bold" fill="#1C2531" text-anchor="middle">Base code LLM</text>
+<text x="95.0" y="99.6" font-family="Helvetica" font-size="11" font-weight="normal" fill="#1C2531" text-anchor="middle">≤7B, open-weight</text>
+<rect x="190" y="60" width="150" height="58" rx="5" fill="#EEE9F8" stroke="#7A52C7" stroke-width="1.2"/>
+<text x="265.0" y="86.1" font-family="Helvetica" font-size="11" font-weight="bold" fill="#1C2531" text-anchor="middle">LoRA adapter</text>
+<text x="265.0" y="99.6" font-family="Helvetica" font-size="11" font-weight="normal" fill="#1C2531" text-anchor="middle">low-rank, trainable</text>
+<rect x="360" y="60" width="205" height="58" rx="5" fill="#FBE7E7" stroke="#D64A4A" stroke-width="1.2"/>
+<text x="462.5" y="80.0" font-family="Helvetica" font-size="10" font-weight="bold" fill="#1C2531" text-anchor="middle">Schema-constrained decoder</text>
+<text x="462.5" y="92.5" font-family="Helvetica" font-size="10" font-weight="normal" fill="#1C2531" text-anchor="middle">closed op vocabulary {A0–A2};</text>
+<text x="462.5" y="105.0" font-family="Helvetica" font-size="10" font-weight="normal" fill="#1C2531" text-anchor="middle">rejects A3 &amp; malformed ops</text>
+<rect x="585" y="60" width="150" height="58" rx="5" fill="#E6F0FB" stroke="#3B7DD8" stroke-width="1.2"/>
+<text x="660.0" y="86.1" font-family="Helvetica" font-size="11" font-weight="bold" fill="#1C2531" text-anchor="middle">Candidate</text>
+<text x="660.0" y="99.6" font-family="Helvetica" font-size="11" font-weight="normal" fill="#1C2531" text-anchor="middle">change a</text>
+<line x1="170" y1="89.0" x2="185" y2="89.0" stroke="#1C2531" stroke-width="1.3"/>
+<polygon points="184,85.8 184,92.2 190,89.0 " fill="#1C2531"/>
+<line x1="340" y1="89.0" x2="355" y2="89.0" stroke="#1C2531" stroke-width="1.3"/>
+<polygon points="354,85.8 354,92.2 360,89.0 " fill="#1C2531"/>
+<line x1="565" y1="89.0" x2="580" y2="89.0" stroke="#1C2531" stroke-width="1.3"/>
+<polygon points="579,85.8 579,92.2 585,89.0 " fill="#1C2531"/>
+<line x1="565" y1="89.0" x2="580" y2="89.0" stroke="#1C2531" stroke-width="1.3"/>
+<polygon points="579,85.8 579,92.2 585,89.0 " fill="#1C2531"/>
+<rect x="585" y="190" width="150" height="58" rx="5" fill="#E3F3EB" stroke="#2E9E6B" stroke-width="1.2"/>
+<text x="660.0" y="216.1" font-family="Helvetica" font-size="11" font-weight="bold" fill="#1C2531" text-anchor="middle">Verifiers V1–V4</text>
+<text x="660.0" y="229.6" font-family="Helvetica" font-size="11" font-weight="normal" fill="#1C2531" text-anchor="middle">→ reward R</text>
+<rect x="360" y="190" width="205" height="58" rx="5" fill="#EEE9F8" stroke="#7A52C7" stroke-width="1.2"/>
+<text x="462.5" y="210.0" font-family="Helvetica" font-size="10" font-weight="bold" fill="#1C2531" text-anchor="middle">Offline update</text>
+<text x="462.5" y="222.5" font-family="Helvetica" font-size="10" font-weight="normal" fill="#1C2531" text-anchor="middle">critic-filtered SFT (A&gt;0),</text>
+<text x="462.5" y="235.0" font-family="Helvetica" font-size="10" font-weight="normal" fill="#1C2531" text-anchor="middle">DPO preference pairs</text>
+<rect x="760" y="190" width="140" height="58" rx="5" fill="#FBF0DE" stroke="#E08A1E" stroke-width="1.2"/>
+<text x="830.0" y="216.1" font-family="Helvetica" font-size="11" font-weight="bold" fill="#1C2531" text-anchor="middle">Trajectory</text>
+<text x="830.0" y="229.6" font-family="Helvetica" font-size="11" font-weight="normal" fill="#1C2531" text-anchor="middle">store (D-TRAJ)</text>
+<line x1="660.0" y1="118" x2="660.0" y2="185" stroke="#1C2531" stroke-width="1.3"/>
+<polygon points="656.8,184 663.2,184 660.0,190" fill="#1C2531"/>
+<line x1="735" y1="219.0" x2="755" y2="219.0" stroke="#1C2531" stroke-width="1.3"/>
+<polygon points="754,215.8 754,222.2 760,219.0 " fill="#1C2531"/>
+<line x1="830.0" y1="248" x2="830.0" y2="266" stroke="#1C2531" stroke-width="1.3"/>
+<line x1="830.0" y1="266" x2="462.5" y2="266" stroke="#1C2531" stroke-width="1.3"/>
+
+<line x1="462.5" y1="266" x2="462.5" y2="253" stroke="#1C2531" stroke-width="1.3"/>
+<polygon points="459.3,253 465.7,253 462.5,248" fill="#1C2531"/>
+<line x1="360" y1="200" x2="265.0" y2="200" stroke="#7A52C7" stroke-width="1.3" stroke-dasharray="4,3"/>
+<line x1="265.0" y1="200" x2="265.0" y2="123" stroke="#7A52C7" stroke-width="1.3" stroke-dasharray="4,3"/>
+<polygon points="261.8,123 268.2,123 265.0,118" fill="#7A52C7"/>
+<text x="271.0" y="196" font-family="Helvetica" font-size="9" font-weight="normal" font-style="italic" fill="#7A52C7" text-anchor="start">update adapter (offline)</text>
+<text x="28" y="320" font-family="Helvetica" font-size="10" font-weight="normal" fill="#1C2531" text-anchor="start">• Prompt carries one worked example per operation, so the decoder emits only valid, in-vocabulary changes.</text>
+<text x="28" y="338" font-family="Helvetica" font-size="10" font-weight="normal" fill="#1C2531" text-anchor="start">• The actor never sees the V4 semantic oracle or V3 constraints — held out to stop reward hacking.</text>
+<text x="28" y="356" font-family="Helvetica" font-size="10" font-weight="normal" fill="#1C2531" text-anchor="start">• Learning is offline and critic-filtered (rejection-sampling SFT, DPO), not online RL — feasible on one GPU.</text>
+</svg>

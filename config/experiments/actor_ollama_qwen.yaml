@@ -1,0 +1,19 @@
+# A local Ollama model as the actor.
+#
+# Prereqs:
+#   1. Install Ollama (https://ollama.com) and start it (it listens on :11434).
+#   2. Pull a model:   ollama pull qwen2.5:14b-instruct
+#
+# Run:
+#   healci --config config/experiments/actor_ollama_qwen.yaml lab-run --n 100 --seed 7 --actor ollama
+#
+# The critic, validator and severity models stay as your trained checkpoints, so this is a
+# real actor-critic loop with an LLM actor. Override the URL without editing this file with
+# HEALCI_OLLAMA_URL=... (useful inside Docker).
+agents:
+  llm:
+    backend: ollama
+    ollama_url: http://localhost:11434
+    model: qwen2.5:14b-instruct
+    temperature: 0.7
+    timeout_s: 120

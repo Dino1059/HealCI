@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://healci.local/schemas/ds_validator/1.0",
+  "title": "ds_validator",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "finding_id": {
+      "type": "string"
+    },
+    "rule_id": {
+      "type": "string"
+    },
+    "features": {
+      "type": "object"
+    },
+    "label_true_positive": {
+      "type": "boolean"
+    },
+    "split": {
+      "type": "string",
+      "enum": [
+        "train",
+        "val",
+        "test"
+      ]
+    },
+    "group": {
+      "type": "string"
+    },
+    "data_origin": {
+      "type": "string",
+      "enum": [
+        "kb_public",
+        "lab_synthetic",
+        "lab_public",
+        "consented",
+        "passive_public"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "finding_id",
+    "rule_id",
+    "features",
+    "label_true_positive",
+    "split",
+    "group",
+    "data_origin"
+  ],
+  "additionalProperties": false
+}
